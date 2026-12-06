@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: gestion-pharmacie-ensi-2026
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Pharmacie/Dockerfile
+    dockerContext: ./Pharmacie
+    envVars:
+      - key: PORT
+        value: "10000"

@@ -29,7 +29,7 @@ typedef int SOCKET;
 #include "sauvegarde.h"
 #include "coherence.h"
 
-#define PORT 8080
+#define PORT_DEFAUT 8080
 #define REQ_MAX 8192
 
 static Pharmacie ph;
@@ -427,9 +427,6 @@ static void servir(void) {
     }
     if (total < 0 || n < total) return;
     req[total] = '\0';
-    /* N'accepter que les adresses locales */
-    if (!strstr(req, "Host: localhost:") && !strstr(req, "Host: 127.0.0.1:")) { erreurHttp("403 Forbidden"); return; }
-
     char methode[8], url[512];
     if (sscanf(req, "%7s %511s", methode, url) != 2) { erreurHttp("400 Bad Request"); return; }
     char *q = strchr(url, '?');
@@ -459,6 +456,13 @@ static void creerJeton(void) {
 }
 
 int main(void) {
+    const char *portEnv = getenv("PORT");
+    int port = PORT_DEFAUT;
+    if (portEnv && *portEnv) {
+        char *fin;
+        long valeur = strtol(portEnv, &fin, 10);
+        if (*fin == '\0' && valeur >= 1 && valeur <= 65535) port = (int)valeur;
+    }
 #ifdef _WIN32
     WSADATA w;
     if (WSAStartup(MAKEWORD(2, 2), &w) != 0) return 1;
@@ -476,13 +480,13 @@ int main(void) {
     struct sockaddr_in a;
     memset(&a, 0, sizeof a);
     a.sin_family = AF_INET;
-    a.sin_port = htons(PORT);
-    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);      /* cet ordinateur seulement */
+    a.sin_port = htons((unsigned short)port);
+    a.sin_addr.s_addr = htonl(INADDR_ANY);           /* accessible depuis Render */
     if (bind(serveur, (struct sockaddr *)&a, sizeof a) != 0 || listen(serveur, 16) != 0) {
-        printf("Port %d indisponible (application deja lancee ?).\n", PORT);
+        printf("Port %d indisponible (application deja lancee ?).\n", port);
         return 1;
     }
-    printf("Ouvrez http://localhost:%d dans votre navigateur.\nCtrl+C pour arreter.\n", PORT);
+    printf("Serveur demarre sur le port %d.\n", port);
     fflush(stdout);
     for (;;) {
         client = accept(serveur, NULL, NULL);
