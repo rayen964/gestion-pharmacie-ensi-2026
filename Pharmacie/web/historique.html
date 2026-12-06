@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pharmacie de quartier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="historique">
+  <header><h1>&#10010; Pharmacie de quartier</h1><nav id="menu"></nav></header>
+  <main>
+    <p id="msg" class="msg" hidden></p>
+    <div class="carte">
+      <h2>Historique des mouvements</h2>
+      <form class="grille" method="get" action="historique.html">
+        <label>Type<select name="type"><option value="0">Tous</option><option value="1">Appro</option><option value="2">Vente</option><option value="3">Retrait</option></select></label>
+        <label>Du<input type="date" name="du"></label>
+        <label>Au<input type="date" name="au"></label>
+        <button>Filtrer</button>
+      </form>
+      <table><thead><tr><th>Date</th><th>Type</th><th>Médicament</th><th>Lot</th><th>Quantité</th><th>Montant</th></tr></thead><tbody id="mouvements"></tbody></table>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

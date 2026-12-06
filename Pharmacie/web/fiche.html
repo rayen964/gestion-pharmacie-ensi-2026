@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pharmacie de quartier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="fiche">
+  <header><h1>&#10010; Pharmacie de quartier</h1><nav id="menu"></nav></header>
+  <main>
+    <p id="msg" class="msg" hidden></p>
+    <div class="carte">
+      <h2 id="titre">Fiche</h2>
+      <form class="grille" id="fiche" method="post" action="/medicaments/modifier">
+        <input type="hidden" name="jeton">
+        <input type="hidden" name="id">
+        <label>Nom<input name="nom" type="text" maxlength="49" required></label>
+        <label>Catégorie<input name="categorie" type="text" maxlength="49" required></label>
+        <label>Forme<input name="forme" type="text" maxlength="49" required></label>
+        <label>Prix de vente<input name="prix" type="text" inputmode="decimal" required></label>
+        <label>Seuil d'alerte<input name="seuil" type="number" min="0" max="1000000" step="1" required></label>
+        <button>Modifier</button>
+      </form>
+    </div>
+    <div class="carte">
+      <h2>Lots</h2>
+      <table><thead><tr><th>Numéro</th><th>Quantité</th><th>Péremption</th><th>Coût d'achat</th><th>État</th></tr></thead><tbody id="lots"></tbody></table>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

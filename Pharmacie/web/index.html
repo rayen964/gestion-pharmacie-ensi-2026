@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pharmacie de quartier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="accueil">
+  <header><h1>&#10010; Pharmacie de quartier</h1><nav id="menu"></nav></header>
+  <main>
+    <p id="msg" class="msg" hidden></p>
+    <h2>Tableau de bord</h2>
+    <div class="stats" id="stats"></div>
+    <p id="inconnues"></p>
+    <div class="carte">
+      <h2>Alertes</h2>
+      <table><thead><tr><th>Médicament</th><th>Détail</th><th>État</th></tr></thead><tbody id="alertes"></tbody></table>
+    </div>
+    <div class="carte" id="retrait" hidden>
+      <form class="grille" method="post" action="/retirer">
+        <input type="hidden" name="jeton">
+        <button class="danger">Retirer les lots périmés</button>
+      </form>
+    </div>
+    <p id="coherence" class="msg"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

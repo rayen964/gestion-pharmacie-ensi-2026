@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pharmacie de quartier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="vente">
+  <header><h1>&#10010; Pharmacie de quartier</h1><nav id="menu"></nav></header>
+  <main>
+    <p id="msg" class="msg" hidden></p>
+    <div class="carte">
+      <h2>Nouvelle vente</h2>
+      <form class="grille" method="post" action="/vente">
+        <input type="hidden" name="jeton">
+        <label>Médicament<select name="id" class="choix" required></select></label>
+        <label>Quantité<input name="qte" type="number" min="1" max="1000000" step="1" required></label>
+        <button>Valider</button>
+      </form>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

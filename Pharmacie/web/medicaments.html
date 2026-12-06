@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pharmacie de quartier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="medicaments">
+  <header><h1>&#10010; Pharmacie de quartier</h1><nav id="menu"></nav></header>
+  <main>
+    <p id="msg" class="msg" hidden></p>
+    <div class="carte">
+      <h2>Ajouter un médicament</h2>
+      <form class="grille" method="post" action="/medicaments/ajouter">
+        <input type="hidden" name="jeton">
+        <label>Code<input name="id" type="number" min="1" max="1000000" step="1" required></label>
+        <label>Nom<input name="nom" type="text" maxlength="49" required></label>
+        <label>Catégorie<input name="categorie" type="text" maxlength="49" required></label>
+        <label>Forme<input name="forme" type="text" maxlength="49" required></label>
+        <label>Prix de vente<input name="prix" type="text" inputmode="decimal" required></label>
+        <label>Seuil d'alerte<input name="seuil" type="number" min="0" max="1000000" step="1" required></label>
+        <button>Ajouter</button>
+      </form>
+    </div>
+    <div class="carte">
+      <h2>Liste</h2>
+      <form class="grille" method="get" action="medicaments.html">
+        <label>Nom, code, catégorie ou forme<input name="q" maxlength="49"></label>
+        <button>Rechercher</button>
+      </form>
+      <table><thead><tr><th>Code</th><th>Nom</th><th>Catégorie</th><th>Forme</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="liste"></tbody></table>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

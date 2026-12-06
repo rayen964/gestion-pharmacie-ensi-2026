@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pharmacie de quartier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="rapport">
+  <header><h1>&#10010; Pharmacie de quartier</h1><nav id="menu"></nav></header>
+  <main>
+    <p id="msg" class="msg" hidden></p>
+    <div class="carte">
+      <h2>Rapport des ventes</h2>
+      <form class="grille" method="get" action="rapport.html">
+        <label>Du<input type="date" name="du"></label>
+        <label>Au<input type="date" name="au"></label>
+        <button>Filtrer</button>
+      </form>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="carte">
+      <h2>Top 5 des ventes</h2>
+      <table><thead><tr><th>Rang</th><th>Médicament</th><th>Unités</th><th>Montant</th></tr></thead><tbody id="top"></tbody></table>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
